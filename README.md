@@ -27,6 +27,10 @@
 
 <br/>
 
+<img src="https://raw.githubusercontent.com/2bhavyasodhi7/2bhavyasodhi7/main/assets/achievements.svg?v=1" alt="Latest Achievements — Bhavya Sodhi" width="100%"/>
+
+<br/>
+
 <img src="assets/contact-terminal.svg" alt="Terminal: bhavya@sodhi" width="100%"/>
 
 <br/>
