@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/hero.svg" alt="Bhavya Sodhi — Your AI Stack, Built to Explain" width="100%"/>
+<img src="assets/hero.svg" alt="Bhavya Sodhi — Agentic Systems, Built to Explain" width="100%"/>
 
 <br/>
 

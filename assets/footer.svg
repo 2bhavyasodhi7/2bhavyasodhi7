@@ -13,25 +13,25 @@
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
 </style>
 
-<!-- FINSHALA .band-inverse warm off-white surface -->
-<rect width="1200" height="304" fill="#f3f1e8"/>
+<!-- Dark Finshala paper canvas matching upper sections -->
+<rect width="1200" height="304" fill="#181b17"/>
 
 <!-- Top Row -->
-<g transform="translate(48,34) scale(1.0625)"><rect width="32" height="32" fill="#f96835"/><rect x="7" y="7" width="4.5" height="18" fill="#171914"/><rect x="11.5" y="7" width="12.5" height="4.5" fill="#171914"/><rect x="11.5" y="14.5" width="8.5" height="4.2" fill="#171914"/><rect x="11.5" y="20.5" width="12.5" height="4.5" fill="#171914"/><rect x="20.5" y="3.5" width="4.5" height="3.5" fill="#171914"/></g>
-<text x="94" y="52" class="display" font-size="22" fill="#171914" letter-spacing="0.4">BHAVYA SODHI</text>
-<text x="94" y="67" class="mono" font-size="9.5" fill="#5b5e54" letter-spacing="1.6">BHAVYA@SODHI</text>
+<g transform="translate(48,34) scale(1.0625)"><rect width="32" height="32" fill="#f96835"/><rect x="4.5" y="6.5" width="3.2" height="19" fill="#171914"/><rect x="4.5" y="6.5" width="9.3" height="3.0" fill="#171914"/><rect x="4.5" y="14.5" width="9.6" height="3.0" fill="#171914"/><rect x="4.5" y="22.5" width="9.8" height="3.0" fill="#171914"/><rect x="11.4" y="8.0" width="3.0" height="7.5" fill="#171914"/><rect x="12.0" y="16.5" width="3.0" height="7.5" fill="#171914"/><rect x="17.5" y="6.5" width="10.0" height="3.0" fill="#171914"/><rect x="17.5" y="6.5" width="3.0" height="11.0" fill="#171914"/><rect x="17.5" y="14.5" width="10.0" height="3.0" fill="#171914"/><rect x="24.5" y="14.5" width="3.0" height="11.0" fill="#171914"/><rect x="17.5" y="22.5" width="10.0" height="3.0" fill="#171914"/></g>
+<text x="94" y="52" class="display" font-size="22" fill="#f3f1e8" letter-spacing="0.4">BHAVYA SODHI</text>
+<text x="94" y="67" class="mono" font-size="9.5" fill="#b5b8aa" letter-spacing="1.6">BHAVYA@SODHI</text>
 
-<text x="640" y="53" class="sans" font-size="21" font-weight="600" fill="#171914">AI should explain the why.</text>
-<text x="640" y="79" class="sans" font-size="21" font-weight="400" fill="#5b5e54">Not just output the what.</text>
+<text x="640" y="53" class="sans" font-size="21" font-weight="600" fill="#f3f1e8">AI should explain the why.</text>
+<text x="640" y="79" class="sans" font-size="21" font-weight="400" fill="#b5b8aa">Not just output the what.</text>
 
-<!-- Monumental Condensed Wordmark (matches Finshala. in Footer.tsx) -->
-<text class="display" x="44" y="236" font-size="146" fill="#171914" letter-spacing="-3.5">BHAVYA SODHI<tspan class="dot-pulse" fill="#f96835">.</tspan></text>
+<!-- Monumental Condensed Wordmark -->
+<text class="display" x="44" y="236" font-size="146" fill="#f3f1e8" letter-spacing="-3.5">BHAVYA SODHI<tspan class="dot-pulse" fill="#f96835">.</tspan></text>
 
 <!-- Bottom Hairline Rule -->
-<line x1="48" y1="256" x2="1152" y2="256" stroke="#171914" stroke-opacity="0.3" stroke-width="1"/>
-<text x="48" y="283" class="mono" font-size="11" fill="#5b5e54" letter-spacing="1.1">AGENTIC AI  ·  VECTOR SYSTEMS  ·  EXPLAINABLE ML</text>
-<text x="640" y="283" class="mono" font-size="11" fill="#5b5e54" letter-spacing="1.1">BHAVYA@SODHI · 2026</text>
-<text x="1152" y="283" class="mono" font-size="11" font-weight="500" fill="#171914" text-anchor="end" letter-spacing="1.2">GITHUB.COM/2BHAVYASODHI7</text>
+<line x1="48" y1="256" x2="1152" y2="256" stroke="#44483d" stroke-width="1"/>
+<text x="48" y="283" class="mono" font-size="11" fill="#b5b8aa" letter-spacing="1.1">AGENTIC AI  ·  VECTOR SYSTEMS  ·  EXPLAINABLE ML</text>
+<text x="640" y="283" class="mono" font-size="11" fill="#b5b8aa" letter-spacing="1.1">BHAVYA@SODHI · 2026</text>
+<text x="1152" y="283" class="mono" font-size="11" font-weight="500" fill="#ff956f" text-anchor="end" letter-spacing="1.2">GITHUB.COM/2BHAVYASODHI7</text>
 
 <rect x="0.5" y="0.5" width="1199" height="303" fill="none" stroke="#44483d" stroke-width="1"/>
 </svg>

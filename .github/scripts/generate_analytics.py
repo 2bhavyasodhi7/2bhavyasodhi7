@@ -13,24 +13,13 @@ from pathlib import Path
 
 from fonts_css import FONTS_CSS
 
-GRAPHQL_QUERY = """
+BASE_QUERY = """
 query($login: String!) {
   user(login: $login) {
+    createdAt
     followers { totalCount }
     contributionsCollection {
-      totalCommitContributions
-      totalPullRequestContributions
-      totalIssueContributions
-      totalRepositoryContributions
-      contributionCalendar {
-        totalContributions
-        weeks {
-          contributionDays {
-            date
-            contributionCount
-          }
-        }
-      }
+      contributionYears
     }
     repositories(
       first: 100
@@ -58,8 +47,8 @@ query($login: String!) {
 """
 
 
-def fetch_github_stats(username: str, token: str) -> dict:
-    payload = json.dumps({"query": GRAPHQL_QUERY, "variables": {"login": username}}).encode("utf-8")
+def run_graphql(query: str, variables: dict, token: str) -> dict:
+    payload = json.dumps({"query": query, "variables": variables}).encode("utf-8")
     req = urllib.request.Request(
         "https://api.github.com/graphql",
         data=payload,
@@ -74,7 +63,61 @@ def fetch_github_stats(username: str, token: str) -> dict:
         data = json.loads(resp.read().decode("utf-8"))
     if "errors" in data and not data.get("data"):
         raise RuntimeError(f"GraphQL error: {data['errors']}")
-    return data["data"]["user"]
+    return data["data"]
+
+
+def fetch_github_stats(username: str, token: str) -> dict:
+    base = run_graphql(BASE_QUERY, {"login": username}, token)
+    user = base["user"]
+    now = datetime.now(timezone.utc)
+    years = sorted(set(user["contributionsCollection"].get("contributionYears") or [now.year]))
+
+    # Query every contribution year cleanly in a single GraphQL request for all-time totals
+    year_blocks = []
+    for yr in years:
+        start = f"{yr}-01-01T00:00:00Z"
+        end = now.strftime("%Y-%m-%dT%H:%M:%SZ") if yr == now.year else f"{yr}-12-31T23:59:59Z"
+        year_blocks.append(
+            f'y{yr}: contributionsCollection(from: "{start}", to: "{end}") {{ '
+            f'totalCommitContributions totalPullRequestContributions '
+            f'totalIssueContributions totalRepositoryContributions '
+            f'contributionCalendar {{ totalContributions weeks {{ contributionDays {{ date contributionCount }} }} }} '
+            f'}}'
+        )
+
+    years_query = f'query($login: String!) {{ user(login: $login) {{ {" ".join(year_blocks)} }} }}'
+    years_data = run_graphql(years_query, {"login": username}, token)["user"]
+
+    today_str = now.strftime("%Y-%m-%d")
+    total_contribs = 0
+    total_commits = 0
+    total_prs = 0
+    day_map: dict[str, int] = {}
+
+    for yr in years:
+        col = years_data.get(f"y{yr}") or {}
+        cal = col.get("contributionCalendar") or {}
+        total_contribs += int(cal.get("totalContributions", 0))
+        total_commits += int(col.get("totalCommitContributions", 0))
+        total_prs += int(col.get("totalPullRequestContributions", 0))
+        for week in cal.get("weeks", []):
+            for day in week.get("contributionDays", []):
+                d_str = day["date"]
+                if d_str <= today_str:
+                    cnt = int(day["contributionCount"])
+                    if cnt > day_map.get(d_str, 0) or d_str not in day_map:
+                        day_map[d_str] = cnt
+
+    all_days = [{"date": d, "contributionCount": day_map[d]} for d in sorted(day_map)]
+
+    return {
+        "createdAt": user.get("createdAt", ""),
+        "totalContributions": total_contribs,
+        "totalCommits": total_commits,
+        "totalPRs": total_prs,
+        "days": all_days,
+        "repositories": user["repositories"],
+    }
 
 
 def compute_streaks(days: list[dict]) -> tuple[int, int]:
@@ -101,13 +144,11 @@ def compute_streaks(days: list[dict]) -> tuple[int, int]:
 
 
 def render_analytics_svg(user_data: dict, username: str) -> str:
-    cc = user_data["contributionsCollection"]
-    cal = cc["contributionCalendar"]
-    all_days = [day for week in cal["weeks"] for day in week["contributionDays"]]
-    total_contribs = int(cal["totalContributions"])
+    all_days = user_data["days"]
+    total_contribs = int(user_data["totalContributions"])
     current_streak, longest_streak = compute_streaks(all_days)
-    commits = int(cc["totalCommitContributions"])
-    prs = int(cc["totalPullRequestContributions"])
+    commits = int(user_data["totalCommits"])
+    prs = int(user_data["totalPRs"])
     commits_prs = commits + prs
 
     repos_info = user_data["repositories"]
@@ -239,7 +280,7 @@ def render_analytics_svg(user_data: dict, username: str) -> str:
 
 <!-- Stat 1 -->
 <text x="64" y="229" class="display" font-size="48" fill="#f3f1e8">{total_contribs}</text>
-<text x="172" y="213" class="mono" font-size="10.5" fill="#f3f1e8" letter-spacing="0.8">1Y</text>
+<text x="172" y="213" class="mono" font-size="10.5" fill="#f3f1e8" letter-spacing="0.8">ALL-TIME</text>
 <text x="172" y="229" class="mono" font-size="10.5" fill="#b5b8aa" letter-spacing="0.8">CONTRIBUTIONS</text>
 
 <!-- Stat 2 -->
@@ -300,17 +341,11 @@ def sample_data() -> dict:
         for i, c in enumerate(sample_counts)
     ]
     return {
-        "followers": {"totalCount": 14},
-        "contributionsCollection": {
-            "totalCommitContributions": 284,
-            "totalPullRequestContributions": 18,
-            "totalIssueContributions": 6,
-            "totalRepositoryContributions": 12,
-            "contributionCalendar": {
-                "totalContributions": 873,
-                "weeks": [{"contributionDays": days}],
-            },
-        },
+        "createdAt": "2024-11-03T00:00:00Z",
+        "totalContributions": 873,
+        "totalCommits": 392,
+        "totalPRs": 18,
+        "days": days,
         "repositories": {
             "totalCount": 16,
             "nodes": [
