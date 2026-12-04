@@ -167,17 +167,23 @@ def render_analytics_svg(user_data: dict, username: str) -> str:
     if not top_langs:
         top_langs = [("Python", 1)]
 
-    # 30-day activity window
-    recent = all_days[-30:] if len(all_days) >= 30 else all_days
-    if not recent:
-        recent = [{"date": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "contributionCount": 0}]
+    # Build chronological weekly buckets from first active contribution up to today
+    first_active = next((i for i, d in enumerate(all_days) if d["contributionCount"] > 0), 0)
+    active_days = all_days[first_active:] if all_days else [
+        {"date": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "contributionCount": 0}
+    ]
 
-    counts = [int(d["contributionCount"]) for d in recent]
+    week_buckets: list[tuple[str, int]] = []
+    for i in range(0, len(active_days), 7):
+        chunk = active_days[i : i + 7]
+        week_buckets.append((chunk[0]["date"], sum(int(d["contributionCount"]) for d in chunk)))
+
+    counts = [cnt for _, cnt in week_buckets]
     peak = max(counts) if counts else 1
     scale_max = max(peak, 4)
     avg = sum(counts) / max(len(counts), 1)
 
-    # Chart geometry inside left bento panel (x=48..672, y=276..492)
+    # Chart geometry inside left bento panel (x=48..672, y=276..496)
     cx0, cx1 = 76.0, 644.0
     cy0, cy1 = 336.0, 452.0
     cw = cx1 - cx0
@@ -194,9 +200,9 @@ def render_analytics_svg(user_data: dict, username: str) -> str:
     area_pts = f"{cx0:.1f},{cy1:.1f} {polyline_pts} {cx1:.1f},{cy1:.1f}"
     avg_y = cy1 - (avg / scale_max) * ch
     last_x, last_y = coords[-1]
-    start_lbl = recent[0]["date"][5:]
-    mid_lbl = recent[len(recent) // 2]["date"][5:]
-    end_lbl = recent[-1]["date"][5:]
+    start_lbl = week_buckets[0][0][:7]
+    mid_lbl = week_buckets[len(week_buckets) // 2][0][:7]
+    end_lbl = active_days[-1]["date"][:7]
 
     # Polyline length approximation for smooth draw-on animation
     path_len = 0.0
@@ -298,11 +304,11 @@ def render_analytics_svg(user_data: dict, username: str) -> str:
 <text x="1004" y="213" class="mono" font-size="10.5" fill="#f3f1e8" letter-spacing="0.8">PUBLIC REPOS</text>
 <text x="1004" y="229" class="mono" font-size="10.5" fill="#b5b8aa" letter-spacing="0.8">{stars} TOTAL STARS</text>
 
-<!-- Left Bento Panel: 30-Day Activity Curve (FireChart style) -->
+<!-- Left Bento Panel: All-Time Activity Curve (FireChart style) -->
 <rect x="48" y="276" width="624" height="220" fill="#23271f" stroke="#44483d" stroke-width="1"/>
 <line x1="48" y1="316" x2="672" y2="316" stroke="#44483d" stroke-width="1"/>
-<text x="68" y="300" class="mono" font-size="11" font-weight="500" fill="#f3f1e8" letter-spacing="1.2">30-DAY CONTRIBUTION PULSE</text>
-<text x="652" y="300" class="mono" font-size="11" fill="#ff956f" text-anchor="end" letter-spacing="0.8">AVG {avg:.1f} · PEAK {peak}/DAY</text>
+<text x="68" y="300" class="mono" font-size="11" font-weight="500" fill="#f3f1e8" letter-spacing="1.2">ALL-TIME CONTRIBUTION PULSE</text>
+<text x="652" y="300" class="mono" font-size="11" fill="#ff956f" text-anchor="end" letter-spacing="0.8">AVG {avg:.1f}/WK · PEAK {peak}/WK</text>
 
 <line x1="{cx0:.1f}" y1="{avg_y:.1f}" x2="{cx1:.1f}" y2="{avg_y:.1f}" stroke="#b5b8aa" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="4 4"/>
 
@@ -314,7 +320,7 @@ def render_analytics_svg(user_data: dict, username: str) -> str:
 <line x1="{cx0:.1f}" y1="{cy1:.1f}" x2="{cx1:.1f}" y2="{cy1:.1f}" stroke="#44483d" stroke-width="1"/>
 <text x="{cx0:.1f}" y="476" class="mono" font-size="10" fill="#b5b8aa">{escape(start_lbl)}</text>
 <text x="{(cx0 + cx1)/2:.1f}" y="476" class="mono" font-size="10" fill="#b5b8aa" text-anchor="middle">{escape(mid_lbl)}</text>
-<text x="{cx1:.1f}" y="476" class="mono" font-size="10" fill="#ff956f" text-anchor="end">{escape(end_lbl)} (TODAY)</text>
+<text x="{cx1:.1f}" y="476" class="mono" font-size="10" fill="#ff956f" text-anchor="end">{escape(end_lbl)} (NOW)</text>
 
 <!-- Right Bento Panel: Language Telemetry (ScorePreview style) -->
 <rect x="696" y="276" width="456" height="220" fill="#23271f" stroke="#44483d" stroke-width="1"/>
