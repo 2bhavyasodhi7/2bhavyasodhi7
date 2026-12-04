@@ -27,7 +27,7 @@
 
 <br/>
 
-<img src="https://raw.githubusercontent.com/2bhavyasodhi7/2bhavyasodhi7/main/assets/achievements.svg?v=1" alt="Latest Achievements — Bhavya Sodhi" width="100%"/>
+<img src="https://raw.githubusercontent.com/2bhavyasodhi7/2bhavyasodhi7/main/assets/achievements.svg?v=2" alt="Latest Achievements — Bhavya Sodhi" width="100%"/>
 
 <br/>
 
