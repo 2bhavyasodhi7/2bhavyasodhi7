@@ -15,13 +15,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Build snake SVGs
+      - name: Build snake SVGs (Finshala palette)
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/snake.svg?color_snake=#6B0F1A&color_dots=#f3e6c8,#f0d58a,#e6b93c,#c98a1b,#8b5a0b
-            dist/snake-dark.svg?color_snake=#FFC300&color_dots=#1c130b,#5a3a12,#8a5a12,#B8860B,#FFC300
+            dist/snake.svg?color_snake=#f96835&color_dots=#eae8de,#c9c9bc,#e8a184,#df764d,#c2410c
+            dist/snake-dark.svg?color_snake=#f96835&color_dots=#23271f,#44483d,#7c462e,#c24e24,#f96835
 
       - name: Push to output branch
         uses: crazy-max/ghaction-github-pages@v3.1.0
