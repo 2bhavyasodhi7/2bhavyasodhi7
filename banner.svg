@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Bhavya Sodhi, AI/ML Engineer">
+<defs>
+<linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B0F1A"/><stop offset=".5" stop-color="#FFC300"/><stop offset="1" stop-color="#0B6E4F"/></linearGradient>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a0b0c"/><stop offset=".55" stop-color="#0D0805"/><stop offset="1" stop-color="#071410"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#FFC300" stop-opacity=".55"/><stop offset="1" stop-color="#FFC300" stop-opacity="0"/></radialGradient>
+</defs>
+<style>
+.e{stroke:#CD7F32;stroke-width:1;opacity:.32;animation:fade 1.2s ease-out both}
+.n{fill:#B8860B;animation:fade 1s ease-out both}
+.l0{animation-delay:.2s}.l1{animation-delay:.7s}.l2{animation-delay:1.2s}
+.out{fill:#FFC300;animation:fade 1s 1.7s ease-out both}
+.halo{animation:pulse 3.6s 2.6s ease-in-out infinite}
+@keyframes fade{from{opacity:0}}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+text{font-family:Georgia,'Times New Roman',serif}
+</style>
+<rect width="1200" height="300" fill="url(#bg)"/>
+<rect width="8" height="300" fill="url(#bar)"/>
+<text x="60" y="140" font-size="68" font-weight="700" fill="#F5E6C8">Bhavya Sodhi</text>
+<rect x="62" y="158" width="120" height="3" fill="#FFC300"/>
+<text x="60" y="200" font-size="24" fill="#FFC300">AI/ML Engineer building GenAI and agentic systems</text>
+<text x="60" y="236" font-size="17" fill="#CD7F32" font-family="'Courier New',monospace">B.Tech CSE, Bennett University  |  Open to ML internships</text>
+<line class="e l0" x1="760" y1="90" x2="880" y2="65"/>
+<line class="e l0" x1="760" y1="90" x2="880" y2="125"/>
+<line class="e l0" x1="760" y1="90" x2="880" y2="185"/>
+<line class="e l0" x1="760" y1="90" x2="880" y2="245"/>
+<line class="e l0" x1="760" y1="150" x2="880" y2="65"/>
+<line class="e l0" x1="760" y1="150" x2="880" y2="125"/>
+<line class="e l0" x1="760" y1="150" x2="880" y2="185"/>
+<line class="e l0" x1="760" y1="150" x2="880" y2="245"/>
+<line class="e l0" x1="760" y1="210" x2="880" y2="65"/>
+<line class="e l0" x1="760" y1="210" x2="880" y2="125"/>
+<line class="e l0" x1="760" y1="210" x2="880" y2="185"/>
+<line class="e l0" x1="760" y1="210" x2="880" y2="245"/>
+<line class="e l1" x1="880" y1="65" x2="1000" y2="90"/>
+<line class="e l1" x1="880" y1="65" x2="1000" y2="150"/>
+<line class="e l1" x1="880" y1="65" x2="1000" y2="210"/>
+<line class="e l1" x1="880" y1="125" x2="1000" y2="90"/>
+<line class="e l1" x1="880" y1="125" x2="1000" y2="150"/>
+<line class="e l1" x1="880" y1="125" x2="1000" y2="210"/>
+<line class="e l1" x1="880" y1="185" x2="1000" y2="90"/>
+<line class="e l1" x1="880" y1="185" x2="1000" y2="150"/>
+<line class="e l1" x1="880" y1="185" x2="1000" y2="210"/>
+<line class="e l1" x1="880" y1="245" x2="1000" y2="90"/>
+<line class="e l1" x1="880" y1="245" x2="1000" y2="150"/>
+<line class="e l1" x1="880" y1="245" x2="1000" y2="210"/>
+<line class="e l2" x1="1000" y1="90" x2="1110" y2="150"/>
+<line class="e l2" x1="1000" y1="150" x2="1110" y2="150"/>
+<line class="e l2" x1="1000" y1="210" x2="1110" y2="150"/>
+<circle class="n l0" cx="760" cy="90" r="6"/>
+<circle class="n l0" cx="760" cy="150" r="6"/>
+<circle class="n l0" cx="760" cy="210" r="6"/>
+<circle class="n l1" cx="880" cy="65" r="6"/>
+<circle class="n l1" cx="880" cy="125" r="6"/>
+<circle class="n l1" cx="880" cy="185" r="6"/>
+<circle class="n l1" cx="880" cy="245" r="6"/>
+<circle class="n l2" cx="1000" cy="90" r="6"/>
+<circle class="n l2" cx="1000" cy="150" r="6"/>
+<circle class="n l2" cx="1000" cy="210" r="6"/>
+<circle class="halo" cx="1110" cy="150" r="46" fill="url(#glow)"/>
+<circle class="out" cx="1110" cy="150" r="13"/>
+<text x="1110" y="205" font-size="17" font-style="italic" fill="#F5E6C8" text-anchor="middle">the why</text>
+</svg>

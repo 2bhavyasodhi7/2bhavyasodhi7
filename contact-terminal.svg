@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="231" viewBox="0 0 1000 231" role="img" aria-label="Terminal showing Bhavya Sodhi's contact details">
+<style>
+text{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Courier New',monospace;fill:#F5E6C8}
+.m{white-space:pre}
+.d{fill:#b9a487}
+.a{fill:#FFC300}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@keyframes rv{to{opacity:1}}
+@keyframes blink{0%{opacity:1}50%{opacity:0}}
+</style>
+<defs>
+<linearGradient id="top" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6B0F1A"/><stop offset=".5" stop-color="#FFC300"/><stop offset="1" stop-color="#0B6E4F"/></linearGradient>
+<clipPath id="ln0"><rect x="39.6" y="50" height="20" width="0"><animate attributeName="width" begin="0.60s" dur="0.30s" fill="freeze" calcMode="discrete" values="0.0;7.8;15.6;23.4;31.2;39.0;46.8"/></rect></clipPath>
+<clipPath id="ln1"><rect x="24" y="73" height="20" width="0"><animate attributeName="width" begin="1.35s" dur="2.43s" fill="freeze" calcMode="discrete" values="0.0;7.8;15.6;23.4;31.2;39.0;46.8;54.6;62.4;70.2;78.0;85.8;93.6;101.4;109.2;117.0;124.8;132.6;140.4;148.2;156.0;163.8;171.6;179.4;187.2;195.0;202.8;210.6;218.4;226.2;234.0;241.8;249.6;257.4;265.2;273.0;280.8;288.6;296.4;304.2;312.0;319.8;327.6;335.4;343.2;351.0;358.8;366.6;374.4;382.2;390.0;397.8;405.6;413.4;421.2"/></rect></clipPath>
+<clipPath id="ln2"><rect x="39.6" y="96" height="20" width="0"><animate attributeName="width" begin="4.03s" dur="0.49s" fill="freeze" calcMode="discrete" values="0.0;7.8;15.6;23.4;31.2;39.0;46.8;54.6;62.4;70.2;78.0;85.8"/></rect></clipPath>
+<clipPath id="ln3"><rect x="24" y="119" height="20" width="0"><animate attributeName="width" begin="4.97s" dur="1.48s" fill="freeze" calcMode="discrete" values="0.0;7.8;15.6;23.4;31.2;39.0;46.8;54.6;62.4;70.2;78.0;85.8;93.6;101.4;109.2;117.0;124.8;132.6;140.4;148.2;156.0;163.8;171.6;179.4;187.2;195.0;202.8;210.6;218.4;226.2;234.0;241.8;249.6;257.4"/></rect></clipPath>
+<clipPath id="ln4"><rect x="24" y="142" height="20" width="0"><animate attributeName="width" begin="6.71s" dur="1.53s" fill="freeze" calcMode="discrete" values="0.0;7.8;15.6;23.4;31.2;39.0;46.8;54.6;62.4;70.2;78.0;85.8;93.6;101.4;109.2;117.0;124.8;132.6;140.4;148.2;156.0;163.8;171.6;179.4;187.2;195.0;202.8;210.6;218.4;226.2;234.0;241.8;249.6;257.4;265.2"/></rect></clipPath>
+<clipPath id="ln5"><rect x="24" y="165" height="20" width="0"><animate attributeName="width" begin="8.49s" dur="2.16s" fill="freeze" calcMode="discrete" values="0.0;7.8;15.6;23.4;31.2;39.0;46.8;54.6;62.4;70.2;78.0;85.8;93.6;101.4;109.2;117.0;124.8;132.6;140.4;148.2;156.0;163.8;171.6;179.4;187.2;195.0;202.8;210.6;218.4;226.2;234.0;241.8;249.6;257.4;265.2;273.0;280.8;288.6;296.4;304.2;312.0;319.8;327.6;335.4;343.2;351.0;358.8;366.6;374.4"/></rect></clipPath>
+</defs>
+<rect x=".5" y=".5" width="999" height="230" rx="10" fill="#0D0805" stroke="#CD7F32" stroke-opacity=".35"/>
+<rect x="1" y="1" width="998" height="3" rx="1.5" fill="url(#top)"/>
+<line x1="0" y1="36" x2="1000" y2="36" stroke="#CD7F32" stroke-opacity=".25"/>
+<circle cx="22" cy="19" r="4.5" fill="#8B0000"/><circle cx="38" cy="19" r="4.5" fill="#FFC300"/><circle cx="54" cy="19" r="4.5" fill="#0B6E4F"/>
+<text x="500" y="23" font-size="12" class="d" text-anchor="middle">bhavya@bennett: ~</text>
+<text x="24" y="64" font-size="13" class="m a" style="opacity:0;animation:rv .01s 0.60s forwards">$</text>
+<text x="39.6" y="64" font-size="13" textLength="46.8" lengthAdjust="spacingAndGlyphs" class="m" clip-path="url(#ln0)" xml:space="preserve">whoami</text>
+<text x="24" y="87" font-size="13" textLength="421.2" lengthAdjust="spacingAndGlyphs" class="m d" clip-path="url(#ln1)" xml:space="preserve">bhavya sodhi | ai/ml engineer | open to ml internships</text>
+<text x="24" y="110" font-size="13" class="m a" style="opacity:0;animation:rv .01s 4.03s forwards">$</text>
+<text x="39.6" y="110" font-size="13" textLength="85.8" lengthAdjust="spacingAndGlyphs" class="m" clip-path="url(#ln2)" xml:space="preserve">cat contact</text>
+<text x="24" y="133" font-size="13" textLength="257.4" lengthAdjust="spacingAndGlyphs" class="m d" clip-path="url(#ln3)" xml:space="preserve">email     2bhavyasodhi7@gmail.com</text>
+<text x="24" y="156" font-size="13" textLength="265.2" lengthAdjust="spacingAndGlyphs" class="m d" clip-path="url(#ln4)" xml:space="preserve">github    github.com/2bhavyasodhi7</text>
+<text x="24" y="179" font-size="13" textLength="374.4" lengthAdjust="spacingAndGlyphs" class="m d" clip-path="url(#ln5)" xml:space="preserve">linkedin  linkedin.com/in/bhavya-sodhi-7a60372bb</text>
+<text x="24" y="202" font-size="13" class="m a" style="opacity:0;animation:rv .01s 10.90s forwards">$</text>
+<rect x="39.6" y="191" width="8" height="14" fill="#FFC300" style="opacity:0;animation:rv .01s 10.90s forwards,blink 1s 10.90s steps(1) infinite"/>
+</svg>

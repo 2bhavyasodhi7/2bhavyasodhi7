@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 140" width="1200" height="140" role="img" aria-label="AI should explain the why, not just output the what.">
+<defs><linearGradient id="w" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0B6E4F"/><stop offset=".35" stop-color="#CD7F32"/><stop offset=".7" stop-color="#B8860B"/><stop offset="1" stop-color="#6B0F1A"/></linearGradient></defs>
+<rect width="1200" height="140" fill="#0D0805"/>
+<path d="M0 0 H1200 V22 C1000 46 850 4 600 24 C350 44 200 6 0 26 Z" fill="url(#w)"/>
+<text x="600" y="92" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="24" font-style="italic" fill="#F5E6C8">AI should explain the why, not just output the what.</text>
+</svg>
