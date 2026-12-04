@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/hero.svg" alt="Bhavya Sodhi — Agentic Systems, Built to Explain" width="100%"/>
+<img src="https://raw.githubusercontent.com/2bhavyasodhi7/2bhavyasodhi7/main/assets/hero.svg?v=2" alt="Bhavya Sodhi — Agentic Systems, Built to Explain" width="100%"/>
 
 <br/>
 
@@ -11,7 +11,7 @@
 
 <br/><br/>
 
-<img src="assets/stack.svg" alt="Modern Tech Stack and Agentic Architecture" width="100%"/>
+<img src="https://raw.githubusercontent.com/2bhavyasodhi7/2bhavyasodhi7/main/assets/stack.svg?v=2" alt="Modern Tech Stack and Agentic Architecture" width="100%"/>
 
 <br/>
 
