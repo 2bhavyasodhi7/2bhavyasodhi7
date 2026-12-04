@@ -88,9 +88,8 @@
 <text x="48" y="106" class="display" font-size="64" fill="#f3f1e8" letter-spacing="-1">FOUR LAYERS.</text>
 <text x="48" y="160" class="display" font-size="64" fill="#ff956f" letter-spacing="-1">ONE MINDSET.</text>
 
-<g transform="translate(940,114)"><g class="spin" stroke="#f96835" stroke-width="2.2" stroke-linecap="square"><line x1="0" y1="-14" x2="0" y2="14"/><line x1="-14" y1="0" x2="14" y2="0"/><line x1="-10.1" y1="-10.1" x2="10.1" y2="10.1"/><line x1="-10.1" y1="10.1" x2="10.1" y2="-10.1"/></g></g>
-<text x="970" y="110" class="mono" font-size="11" font-weight="500" fill="#f3f1e8" letter-spacing="1.2">ANIMATED ARCHITECTURE</text>
-<text x="970" y="128" class="mono" font-size="10.5" fill="#b5b8aa" letter-spacing="0.8">AGENTIC · RAG · EXPLAINABLE</text>
+<g transform="translate(828,120)"><g class="spin" stroke="#f96835" stroke-width="2.2" stroke-linecap="square"><line x1="0" y1="-14" x2="0" y2="14"/><line x1="-14" y1="0" x2="14" y2="0"/><line x1="-10.1" y1="-10.1" x2="10.1" y2="10.1"/><line x1="-10.1" y1="10.1" x2="10.1" y2="-10.1"/></g></g>
+<text x="858" y="129" class="display" font-size="28" fill="#f3f1e8" letter-spacing="0.5">AGENTIC <tspan fill="#f96835">·</tspan> RAG <tspan fill="#f96835">·</tspan> EXPLAINABLE</text>
 
 <!-- Left Bento Card: Agent Hub-and-Lanes Diagram -->
 <rect x="48" y="194" width="492" height="310" fill="#23271f" stroke="#44483d" stroke-width="1"/>
